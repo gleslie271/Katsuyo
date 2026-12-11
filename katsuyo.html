@@ -300,6 +300,13 @@ header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   :root[style*="font-size"] .ad-rail { display: none; }
 }
 @media (min-width: 1760px) and (min-height: 680px) { .ad-rail { --rail-w: 300px; } }
+.ad-rail[hidden] { display: none; }
+/* Wherever the side ads show, the banner under the drill steps aside, so a wide screen gets the two side ads and
+   the footer banner. Wherever they can't show (a narrower window, a zoomed-in page, a larger Text size, a phone),
+   the banner under the drill is there instead, so every layout keeps an ad in view and none covers the drill */
+@media (min-width: 1480px) and (min-height: 680px) {
+  :root:not([style*="font-size"]) body:has(#adRailLeft:not([hidden])) #adMain { display: none; }
+}
 .block .chips + .muted-note, .block .btn + .muted-note { margin-top: 8px; }
 /* Session stats: an ink line above, a soft rule below, mincho numerals */
 .tally { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
@@ -665,7 +672,8 @@ dialog.tour::backdrop { background: transparent; }
       <aside class="form-strip" id="formJp" lang="ja" aria-label="Form, in Japanese"></aside>
     </div>
 
-    <!-- Ad slot: one banner between the drill and the session stats. Put the AdSense <ins> unit inside and remove hidden -->
+    <!-- Ad slot: one banner between the drill and the session stats. Put the AdSense <ins> unit inside and remove hidden.
+         It steps aside on wide screens while the side ads show, and comes back wherever they can't fit (see .ad-rail) -->
     <div class="ad-slot" id="adMain" aria-label="Advertisement" hidden></div>
 
     <!-- Session stats -->
