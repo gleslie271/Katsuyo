@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>Katsuyō: Japanese Verb and Adjective Conjugation Drill (JLPT N5–N1)</title>
+<title>Japanese Verb &amp; Adjective Conjugation Practice | Katsuyō</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -282,6 +282,9 @@ header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .site-foot a { color: inherit; text-underline-offset: 2px; }
 .site-foot a:hover { color: var(--shu); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+/* About: a few plain sentences on what Katsuyō drills, below the stats, for new visitors and search engines */
+.about { display: grid; gap: 8px; }
+.about h2 { margin: 0; font-size: var(--t-md); font-weight: 600; color: var(--ink); }
 /* Ad slots: hidden until an ad unit is placed in them, then they keep their height so the page does not jump */
 .ad-slot { display: grid; place-items: center; min-height: 100px; overflow: hidden; }
 .ad-slot[hidden] { display: none; }
@@ -611,7 +614,7 @@ dialog.tour::backdrop { background: transparent; }
     <div class="seal" aria-hidden="true">活用</div>
     <div class="brand">
       <h1>Katsuyō</h1>
-      <p>Japanese verb and adjective conjugation drills</p>
+      <p>Japanese verb and adjective conjugation practice</p>
     </div>
     <nav class="head-nav" aria-label="Main">
       <button type="button" class="btn ghost head-btn" id="scoreBtn" aria-haspopup="dialog">
@@ -695,7 +698,11 @@ dialog.tour::backdrop { background: transparent; }
   <footer class="site-foot">
     <!-- Ad slot: a second banner. Put the AdSense <ins> unit inside and remove hidden -->
     <div class="ad-slot" id="adFoot" aria-label="Advertisement" hidden></div>
-    <p>Katsuyō is a free drill for Japanese verb and adjective conjugation, with a starter set and the JLPT N5–N1 vocabulary, about 7,500 words.</p>
+    <section class="about" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle">Free Japanese conjugation practice</h2>
+      <p>Katsuyō (<span lang="ja">活用</span>, Japanese for conjugation) is a free drill for Japanese verb and adjective conjugation. You see a word in its dictionary form, like <span lang="ja">食べる</span> or <span lang="ja">高い</span>, and type it in the form asked for: polite <span lang="ja">ます</span> forms, plain negative and past, the <span lang="ja">て</span>-form and <span lang="ja">ている</span>, <span lang="ja">たら</span> and <span lang="ja">ば</span> conditionals, <span lang="ja">たい</span>, volitional, imperative, potential, passive, causative and causative-passive, and the <span lang="ja">い</span>- and <span lang="ja">な</span>-adjective forms.</p>
+      <p>Practice Japanese verbs and adjectives at your level, from a starter set to the JLPT N5–N1 vocabulary, about 7,500 words. Type in romaji and it turns into kana, or use a Japanese keyboard. A wrong answer brings a hint about the word type, then one about the rule. Spaced review brings back the forms you miss, and the cheat sheet shows how every form is built.</p>
+    </section>
     <p>Meanings and word types from <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" target="_blank" rel="noopener">JMdict</a>, © the Electronic Dictionary Research and Development Group, used under <a href="https://www.edrdg.org/edrdg/license.html" target="_blank" rel="noopener">their licence</a> (CC BY-SA 4.0). Example sentences from <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>, CC BY 2.0 FR.</p>
     <p class="foot-links"><a href="privacy.html">Privacy</a><a href="https://github.com/gleslie271/Katsuyo" target="_blank" rel="noopener">Source and feedback on GitHub</a></p>
   </footer>

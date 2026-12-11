@@ -39,11 +39,33 @@ FACES = [
     ('Zen Kaku Gothic New', 700, 'ZenKakuGothicNew-Bold.ttf', False, False),
 ]
 
-DESCRIPTION = 'Drill Japanese verb and adjective conjugations with hints, spaced review and a cheat sheet.'
+DESCRIPTION = 'Free Japanese conjugation practice. Drill verbs and adjectives in ます, て, past, negative, potential and more, with hints, spaced review and JLPT N5–N1 words.'
+# LAUNCH: change SITE to the new domain (it feeds the canonical, og:url, og:image, twitter:image and structured data)
+SITE = 'https://gleslie271.github.io/Katsuyo/'
 # The red 活用 seal from the page header, as the tab icon
 FAVICON = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
            "<rect x='4' y='4' width='56' height='56' rx='10' fill='#D0382A' transform='rotate(-4 32 32)'/>"
            "<text x='32' y='45' font-size='34' text-anchor='middle' fill='#fff' font-family='sans-serif'>活</text></svg>")
+
+# Search and social tags in the page head (see build)
+HEAD_TAGS = (
+    '<meta name="description" content="{DESCRIPTION}">\n'
+    '<!-- LAUNCH: change every {SITE} address below (canonical, og:url, og:image, twitter:image and the structured data url) to the new domain -->\n'
+    '<link rel="canonical" href="{SITE}">\n'
+    '<meta property="og:type" content="website">\n'
+    '<meta property="og:site_name" content="Katsuyō">\n'
+    '<meta property="og:locale" content="en_US">\n'
+    '<meta property="og:title" content="Katsuyō: free Japanese conjugation practice">\n'
+    '<meta property="og:description" content="{DESCRIPTION}">\n'
+    '<meta property="og:url" content="{SITE}">\n'
+    '<meta property="og:image" content="{SITE}og-image.png">\n'
+    '<meta property="og:image:width" content="1200">\n'
+    '<meta property="og:image:height" content="630">\n'
+    '<meta property="og:image:alt" content="Katsuyō, a Japanese conjugation drill: the word おいしい, delicious, to convert to its polite present form">\n'
+    '<meta name="twitter:card" content="summary_large_image">\n'
+    '<meta name="twitter:image" content="{SITE}og-image.png">\n'
+    '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Katsuyō","alternateName":["Katsuyo","活用"],"url":"{SITE}","description":"{DESCRIPTION}","applicationCategory":"EducationalApplication","operatingSystem":"Any web browser","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"about":{"@type":"Thing","name":"Japanese verb and adjective conjugation"},"keywords":"Japanese conjugation, conjugation practice, Japanese verb practice, Japanese adjective conjugation, JLPT N5, JLPT N4, JLPT N3, JLPT N2, JLPT N1"}</script>\n'
+).replace('{DESCRIPTION}', DESCRIPTION).replace('{SITE}', SITE)
 
 
 def charset(text):
@@ -130,16 +152,11 @@ def main():
     # The artifact viewer adds the document skeleton; a standalone page needs its own
     head, sep, body = html.partition('</style>')
     out = (f'<!doctype html>\n<html lang="en">\n<head>\n{head}{sep}\n'
-           f'<meta name="description" content="{DESCRIPTION}">\n'
-           # LAUNCH: change og:url to the new domain
-           '<meta property="og:type" content="website">\n'
-           '<meta property="og:title" content="Katsuyō: Japanese conjugation drill">\n'
-           '<meta property="og:description" content="Drill Japanese verb and adjective conjugations with hints, spaced review and a cheat sheet.">\n'
-           '<meta property="og:url" content="https://gleslie271.github.io/Katsuyo/">\n'
-           '<meta name="twitter:card" content="summary">\n'
-           f'<link rel="icon" href="data:image/svg+xml,{quote(FAVICON)}">\n'
+           + HEAD_TAGS +
+           '<link rel="icon" href="favicon.svg" type="image/svg+xml">\n'
            f'</head>\n<body>\n{body.lstrip()}</body>\n</html>\n')
     OUT.write_text(out, encoding='utf-8')
+    OUT.with_name('favicon.svg').write_text(FAVICON + '\n', encoding='utf-8')  # a file, so search results can show the icon
 
     outside = re.findall(r'<(?:link|script|img)\b[^>]*\b(?:src|href)="(https?://[^"]+)"', out)  # loads, not ordinary links
     print(f'webfonts/: {len(slices)} slices x 3 fonts + {len(ex_slices)} x 2 for the example sentences, {sliced // 1024:,} KB, loaded only as needed')
