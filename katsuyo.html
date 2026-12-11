@@ -286,6 +286,18 @@ header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .ad-slot { display: grid; place-items: center; min-height: 100px; overflow: hidden; }
 .ad-slot[hidden] { display: none; }
 @media (min-width: 761px) { .ad-slot { min-height: 90px; } }
+/* Side rail ads: one 160x600 slot in each empty side margin on wide screens. They are fixed in place, so they stay in
+   view while the page scrolls, and they sit outside the page layout, so the drill never moves or shrinks for them.
+   They show only when both fit beside the full-width page (1080px page, plus a 160px ad and a 24px gap on each side,
+   plus the page's side padding) on a screen tall enough for 600px. A Text size above 100% widens the page, so
+   then they stay hidden. Phones and tablets never get them; they have the banner under the drill */
+.ad-rail { display: none; }
+@media (min-width: 1480px) and (min-height: 680px) {
+  .ad-rail { display: grid; place-items: center; position: fixed; top: max(24px, calc(50% - 300px)); width: 160px; height: 600px; overflow: hidden; z-index: 1; }
+  .ad-rail-left { right: calc(50% + 33.75rem + 24px); }
+  .ad-rail-right { left: calc(50% + 33.75rem + 24px); }
+  :root[style*="font-size"] .ad-rail { display: none; }
+}
 .block .chips + .muted-note, .block .btn + .muted-note { margin-top: 8px; }
 /* Session stats: an ink line above, a soft rule below, mincho numerals */
 .tally { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
@@ -678,6 +690,11 @@ dialog.tour::backdrop { background: transparent; }
     <p class="foot-links"><a href="privacy.html">Privacy</a><a href="https://github.com/gleslie271/Katsuyo" target="_blank" rel="noopener">Source and feedback on GitHub</a></p>
   </footer>
 </div>
+
+<!-- Side rail ad slots, 160x600, one in each side margin on screens 1480px wide and up (see .ad-rail).
+     LAUNCH: paste a 160x600 AdSense <ins> unit inside each one and remove its hidden attribute -->
+<aside class="ad-rail ad-rail-left" id="adRailLeft" aria-label="Advertisement" hidden></aside>
+<aside class="ad-rail ad-rail-right" id="adRailRight" aria-label="Advertisement" hidden></aside>
 
 <!-- Rough ink edges for the stamp -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
