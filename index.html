@@ -348,18 +348,20 @@ header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .ad-slot { display: grid; place-items: center; min-height: 100px; overflow: hidden; }
 .ad-slot[hidden] { display: none; }
 @media (min-width: 761px) { .ad-slot { min-height: 90px; } }
-/* Side rail ads: one 160x600 slot in each empty side margin on wide screens. They are fixed in place, so they stay in
-   view while the page scrolls, and they sit outside the page layout, so the drill never moves or shrinks for them.
-   They show only when both fit beside the full-width page (1080px page, plus a 160px ad and a 24px gap on each side,
-   plus the page's side padding) on a screen tall enough for 600px. A Text size above 100% widens the page, so
-   then they stay hidden. Phones and tablets never get them; they have the banner under the drill */
+/* Side rail ads: one tall slot centered in each empty side margin on wide screens, 300x600 where the margin has room
+   (a 1920px-wide screen) and 160x600 on narrower ones (1536px laptops, a 1440p monitor at 150%). They are fixed in
+   place and vertically centered, so they stay in view while the page scrolls and fit a 1080p screen, and they sit
+   outside the page layout, so the drill keeps its full width and never moves. Below 1480px wide (a 1366px laptop)
+   the margins are narrower than a 160px ad, so there are none. A Text size above 100% widens the page, so then
+   they stay hidden. Phones and tablets never get them; they have the banner under the drill */
 .ad-rail { display: none; }
 @media (min-width: 1480px) and (min-height: 680px) {
-  .ad-rail { display: grid; place-items: center; position: fixed; top: max(24px, calc(50% - 300px)); width: 160px; height: 600px; overflow: hidden; z-index: 1; }
-  .ad-rail-left { right: calc(50% + 33.75rem + 24px); }
-  .ad-rail-right { left: calc(50% + 33.75rem + 24px); }
+  .ad-rail { --rail-w: 160px; display: grid; place-items: center; position: fixed; top: max(16px, calc(50% - 300px)); width: var(--rail-w); height: 600px; overflow: hidden; z-index: 1; }
+  .ad-rail-left { left: calc((50% - 33.75rem - var(--rail-w)) / 2); }   /* centered in the margin: half of what's left over */
+  .ad-rail-right { right: calc((50% - 33.75rem - var(--rail-w)) / 2); }
   :root[style*="font-size"] .ad-rail { display: none; }
 }
+@media (min-width: 1760px) and (min-height: 680px) { .ad-rail { --rail-w: 300px; } }
 .block .chips + .muted-note, .block .btn + .muted-note { margin-top: 8px; }
 /* Session stats: an ink line above, a soft rule below, mincho numerals */
 .tally { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
@@ -761,8 +763,9 @@ dialog.tour::backdrop { background: transparent; }
   </footer>
 </div>
 
-<!-- Side rail ad slots, 160x600, one in each side margin on screens 1480px wide and up (see .ad-rail).
-     LAUNCH: paste a 160x600 AdSense <ins> unit inside each one and remove its hidden attribute -->
+<!-- Side rail ad slots, one in each side margin: 300x600 on screens 1760px wide and up, 160x600 from 1480px (see .ad-rail).
+     LAUNCH: paste an AdSense <ins> unit inside each one and remove its hidden attribute. A responsive display unit
+     styled width:100%;height:600px fills either width; a fixed 160x600 unit fits both but leaves room at 300 -->
 <aside class="ad-rail ad-rail-left" id="adRailLeft" aria-label="Advertisement" hidden></aside>
 <aside class="ad-rail ad-rail-right" id="adRailRight" aria-label="Advertisement" hidden></aside>
 
