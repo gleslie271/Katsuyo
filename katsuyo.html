@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Katsuyō: Japanese Verb and Adjective Conjugation Drill (JLPT N5–N1)</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -340,6 +340,7 @@ dialog.settings.prefs { width: min(42rem, calc(100% - 24px)); } /* Settings has 
 .sc-bar i:last-child:not(:first-child)::after { left: auto; right: 0; transform: none; } /* so it never runs off the dialog */
 .sc-bar i:hover::after, .sc-bar i:focus::after { opacity: 1; }
 .sc-counts { font-size: var(--t-sm); color: var(--muted); font-variant-numeric: tabular-nums; } /* "2/3": first-try answers out of all */
+.sc-detail { display: none; } /* each color's count in words, shown on touch screens where there is no pointer to hover */
 .sc-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: var(--t-xs); color: var(--muted); margin-top: 10px; }
 .sc-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 .s-ok { background: var(--s-ok); } .s-h1 { background: var(--s-h1); } .s-h2 { background: var(--s-h2); } .s-x { background: var(--s-x); }
@@ -530,6 +531,52 @@ dialog.tour::backdrop { background: transparent; }
 .tour-eg .arrow { color: var(--muted); }
 .tour-nav { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 
+/* ---------- Phones and tablets ---------- */
+/* Touch screens: every control at least 44px tall, so a thumb hits it the first time; buttons don't wait to see if a
+   tap is the start of a double-tap zoom */
+@media (pointer: coarse) {
+  button, a.btn, input[type="range"] { touch-action: manipulation; }
+  .chip, .btn.small, .tabs button, .preset-del, .group-toggle, .tour-skip { min-height: 44px; }
+  .chip { display: inline-flex; align-items: center; padding: 6px 14px; }
+  .chips { gap: 8px; }
+  .group-toggle { padding: 4px 10px; }
+  .tour-skip { padding: 10px 0; }
+  .preset-del { min-width: 44px; }
+  .tabs button { padding: 8px 14px; }
+  input[type="range"] { height: 44px; }
+  /* The score bar is thicker with a bigger tap area, and its counts are written out under it instead of in a tip */
+  .sc-bar { height: 14px; }
+  .sc-bar i::before { inset: -12px 0; }
+  .sc-detail { display: inline; }
+  /* The answer box scrolls clear of the keyboard with the buttons under it still showing */
+  #answer { scroll-margin: 96px 0 140px; }
+  /* A tap leaves no hover color stuck on the button that was tapped */
+  .chip:hover { border-color: var(--rule); }
+  .chip[aria-pressed="true"]:hover { border-color: var(--ai); }
+  .btn.primary:hover { opacity: 1; }
+  .btn.ghost:hover { background: transparent; }
+  .btn.head-btn:hover { color: inherit; border-bottom-color: var(--ink); }
+}
+/* Phones: slightly larger small print, tighter dialogs that use the whole screen height, room for the home bar,
+   and nothing wider than the screen */
+@media (max-width: 560px) {
+  :root { --t-xs: .8125rem; }
+  body { overflow-x: clip; padding-top: max(20px, env(safe-area-inset-top, 0px)); padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+  dialog.modal { max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+  dialog.settings, dialog.settings.prefs, dialog.word-dlg, dialog.cheat { width: calc(100% - 16px); }
+  .modal-head { padding: 10px 14px; gap: 8px 12px; }
+  .settings-body { padding: 16px 14px calc(24px + env(safe-area-inset-bottom, 0px)); }
+  .cheat-body { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+  .zoom { margin-left: 0; flex: 1 1 auto; }
+  .zoom input { flex: 1 1 auto; width: auto; min-width: 80px; }
+  .flow { columns: 1; }
+  .tally > div { padding: 12px 12px; }
+  .tally .num { font-size: 1.6rem; }
+  .hint-card { padding: 10px 12px; font-size: 1.05rem; }
+  .rule { font-size: 1.05rem; }
+  .tour-card { padding: 16px 18px 14px; }
+}
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 
@@ -653,7 +700,7 @@ dialog.tour::backdrop { background: transparent; }
   <div class="settings-body">
     <p class="sc-overall" id="scOverall" hidden></p>
     <p class="sc-time" id="scTime" hidden></p>
-    <p class="muted-note">Every form you've practiced, weakest first. A first-try answer earns full marks, each hint costs a third, and a shown answer scores zero. Under each bar is how many you got on the first try out of all your answers; tap or point at a color to see its count. Behind the scenes, each rule you miss or answer slowly comes back sooner, and ones you know well wait longer, up to weeks.</p>
+    <p class="muted-note">Every form you've practiced, weakest first. A first-try answer earns full marks, each hint costs a third, and a shown answer scores zero. Under each bar is how many you got on the first try out of all your answers; <span class="on-keys">point at a color to see its count</span><span class="on-touch">each color's count is written beside it</span>. Behind the scenes, each rule you miss or answer slowly comes back sooner, and ones you know well wait longer, up to weeks.</p>
     <div class="sc-legend"><span><i class="s-ok"></i>First try</span><span><i class="s-h1"></i>After 1 hint</span><span><i class="s-h2"></i>After 2 hints</span><span><i class="s-x"></i>Answer shown</span></div>
     <ul class="score" id="weak"></ul>
     <p class="muted-note" id="weakEmpty">Answer a few questions and every form you practice shows up here with its score.</p>
@@ -9294,7 +9341,7 @@ function renderStats() {
     const kind = ADJ_FORMS.includes(bf) ? '<span class="sc-kind">adj. / noun</span>' : '';
     return `<li><div class="sc-top"><span class="form-cell">${qLabel(bf, m)}</span>${kind}<span class="sc-pct">${Math.round(score * 100)}%</span></div>` +
       `<div class="sc-bar" role="img" aria-label="${summary}">${bar}</div>` +
-      `<div class="sc-counts" title="First-try answers out of all answers">${s.c0}/${s.n}</div></li>`;
+      `<div class="sc-counts" title="First-try answers out of all answers">${s.c0}/${s.n}<span class="sc-detail" aria-hidden="true"> · ${summary}</span></div></li>`;
   }).join('');
 }
 
@@ -9803,7 +9850,7 @@ const TOUR = [
       ? '<p>Tap <b>Check</b> or the keyboard\'s Go key to check, and again for the next word.</p>'
       : '<p>Press <kbd>Enter</kbd> to check, and <kbd>Enter</kbd> again for the next word.</p>'}` },
   { at: () => $('#answerForm .actions'), title: 'Stuck? Keep going', jp: 'ヒント', text: `
-    <p>A wrong answer unlocks a hint: first the word type, then the rule. Try again as often as you like, or press <b>Show answer</b>.</p>` },
+    <p>A wrong answer unlocks a hint: first the word type, then the rule. Try again as often as you like, or use <b>Show answer</b>.</p>` },
   // Dictionary only appears once a question is over, so while this step is up, tourDemo puts a finished one's panel on the page
   { at: () => [$('#cheatBtn'), $('#feedback .fb-word')], when: () => !!cur, show: tourDemo, title: 'Got one wrong?', jp: '調べる', text: `
     <p><b>Cheat sheet</b> has every rule, with this question's row marked. It's there the whole time.</p>
