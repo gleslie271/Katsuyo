@@ -1,0 +1,6 @@
+# This file only takes effect at the domain root, so it starts working once Katsuyō has its own domain.
+User-agent: *
+Allow: /
+
+# LAUNCH: change this to the new domain.
+Sitemap: https://gleslie271.github.io/Katsuyo/sitemap.xml

@@ -131,6 +131,12 @@ def main():
     head, sep, body = html.partition('</style>')
     out = (f'<!doctype html>\n<html lang="en">\n<head>\n{head}{sep}\n'
            f'<meta name="description" content="{DESCRIPTION}">\n'
+           # LAUNCH: change og:url to the new domain
+           '<meta property="og:type" content="website">\n'
+           '<meta property="og:title" content="Katsuyō: Japanese conjugation drill">\n'
+           '<meta property="og:description" content="Drill Japanese verb and adjective conjugations with hints, spaced review and a cheat sheet.">\n'
+           '<meta property="og:url" content="https://gleslie271.github.io/Katsuyo/">\n'
+           '<meta name="twitter:card" content="summary">\n'
            f'<link rel="icon" href="data:image/svg+xml,{quote(FAVICON)}">\n'
            f'</head>\n<body>\n{body.lstrip()}</body>\n</html>\n')
     OUT.write_text(out, encoding='utf-8')

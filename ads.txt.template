@@ -1,0 +1,5 @@
+# Katsuyō ads.txt template. Not live: rename to ads.txt only once AdSense gives you a publisher ID.
+# Replace pub-0000000000000000 with your own ID (AdSense > Account > Account information).
+# A live ads.txt that doesn't list your ID stops Google from buying ads on the site, so don't publish this placeholder.
+# It must sit at the domain root (https://yourdomain.com/ads.txt), so it only works once the site has its own domain.
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Katsuyō Conjugation Drill</title>
+<title>Katsuyō: Japanese Verb and Adjective Conjugation Drill (JLPT N5–N1)</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -205,6 +205,19 @@ header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .btn.danger:hover, .btn.danger-solid { background: var(--shu); border-color: var(--shu); color: var(--sheet); }
 .btn.danger-solid:hover { filter: brightness(1.08); }
 .cheat-btn { margin-left: auto; } /* the cheat sheet button sits apart, at the right */
+/* Phones: less padding inside the sheet, and Check and Show answer side by side with Cheat sheet full width under them,
+   so the buttons never wrap into ragged rows */
+@media (max-width: 560px) {
+  .sheet-top { padding: 18px 18px 0; }
+  .prompt { padding: 16px 10px 22px; margin: 0 4px; }
+  .answer { padding: 20px 18px 8px; }
+  .typo, .hints, .feedback { padding-left: 16px; padding-right: 16px; }
+  .intro-tip { padding: 12px 18px 18px; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .actions .btn { padding: 10px 8px; }
+  .cheat-btn { grid-column: 1 / -1; margin-left: 0; }
+  .fb-word { margin-right: 0; }
+}
 
 /* ---------- After a miss: typo note, mistake reading and hints ---------- */
 .typo { padding: 4px 22px 8px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; color: var(--muted); }
@@ -259,6 +272,16 @@ header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .muted-note { color: var(--muted); font-size: var(--t-sm); margin: 0; }
 .muted-note a { color: inherit; text-underline-offset: 2px; }
 .muted-note a:hover { color: var(--shu); }
+/* ---------- Footer: what the site is, data credits, privacy ---------- */
+.site-foot { border-top: 1px solid var(--rule); padding-top: 18px; display: grid; gap: 8px; font-size: var(--t-sm); color: var(--muted); }
+.site-foot p { margin: 0; max-width: 78ch; }
+.site-foot a { color: inherit; text-underline-offset: 2px; }
+.site-foot a:hover { color: var(--shu); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+/* Ad slots: hidden until an ad unit is placed in them, then they keep their height so the page does not jump */
+.ad-slot { display: grid; place-items: center; min-height: 100px; overflow: hidden; }
+.ad-slot[hidden] { display: none; }
+@media (min-width: 761px) { .ad-slot { min-height: 90px; } }
 .block .chips + .muted-note, .block .btn + .muted-note { margin-top: 8px; }
 /* Session stats: an ink line above, a soft rule below, mincho numerals */
 .tally { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
@@ -566,6 +589,9 @@ dialog.tour::backdrop { background: transparent; }
       <aside class="form-strip" id="formJp" lang="ja" aria-label="Form, in Japanese"></aside>
     </div>
 
+    <!-- Ad slot: one banner between the drill and the session stats. Put the AdSense <ins> unit inside and remove hidden -->
+    <div class="ad-slot" id="adMain" aria-label="Advertisement" hidden></div>
+
     <!-- Session stats -->
     <aside class="panel">
       <div class="band">
@@ -580,6 +606,15 @@ dialog.tour::backdrop { background: transparent; }
       </div>
     </aside>
   </div>
+
+  <!-- Footer: a line on what Katsuyō is, the data credits (JMdict's licence asks for one on every screen), privacy -->
+  <footer class="site-foot">
+    <!-- Ad slot: a second banner. Put the AdSense <ins> unit inside and remove hidden -->
+    <div class="ad-slot" id="adFoot" aria-label="Advertisement" hidden></div>
+    <p>Katsuyō is a free drill for Japanese verb and adjective conjugation, with a starter set and the JLPT N5–N1 vocabulary, about 7,500 words.</p>
+    <p>Meanings and word types from <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" target="_blank" rel="noopener">JMdict</a>, © the Electronic Dictionary Research and Development Group, used under <a href="https://www.edrdg.org/edrdg/license.html" target="_blank" rel="noopener">their licence</a> (CC BY-SA 4.0). Example sentences from <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>, CC BY 2.0 FR.</p>
+    <p class="foot-links"><a href="privacy.html">Privacy</a><a href="https://github.com/gleslie271/Katsuyo" target="_blank" rel="noopener">Source and feedback on GitHub</a></p>
+  </footer>
 </div>
 
 <!-- Rough ink edges for the stamp -->
@@ -9725,7 +9760,7 @@ function openWord() {
     <section class="wd-ex"><h3><span lang="ja">例文</span>Example sentences</h3><div id="wdEx"><p class="muted-note">Loading…</p></div></section>
     <div class="wd-more">
       <a class="btn ghost small" href="https://jisho.org/search/${encodeURIComponent(w.k)}" target="_blank" rel="noopener">More on Jisho.org ↗</a>
-      <p class="muted-note">Sentences from <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>, CC BY 2.0 FR</p>
+      <p class="muted-note">Meanings from <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" target="_blank" rel="noopener">JMdict</a> (EDRDG, CC BY-SA 4.0). Sentences from <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>, CC BY 2.0 FR</p>
     </div>`;
   wordDlg.showModal();
   examplesFor(w).then(list => list.length
@@ -9744,9 +9779,11 @@ const TOUR = [
     <p>Each question gives you a word and a form. Write the word in that form.</p>
     ${tourExample()}
     <p>Each colored tag is one part of the form.</p>` },
-  { at: () => $('#answerForm .line'), title: 'Type your answer', jp: '答え', text: `
+  { at: () => $('#answerForm .line'), title: 'Type your answer', jp: '答え', text: () => `
     <p>Type in romaji and it turns into kana as you go: <i>kakimashita</i> becomes <span class="k" lang="ja">かきました</span>. A Japanese keyboard works too.</p>
-    <p>Press <kbd>Enter</kbd> to check, and <kbd>Enter</kbd> again for the next word.</p>` },
+    ${matchMedia('(pointer: coarse)').matches
+      ? '<p>Tap <b>Check</b> or the keyboard\'s Go key to check, and again for the next word.</p>'
+      : '<p>Press <kbd>Enter</kbd> to check, and <kbd>Enter</kbd> again for the next word.</p>'}` },
   { at: () => $('#answerForm .actions'), title: 'Stuck? Keep going', jp: 'ヒント', text: `
     <p>A wrong answer unlocks a hint: first the word type, then the rule. Try again as often as you like, or press <b>Show answer</b>.</p>` },
   // Dictionary only appears once a question is over, so while this step is up, tourDemo puts a finished one's panel on the page
@@ -9795,7 +9832,8 @@ function placeTour() {
   const y = top + h + gap + ch <= vh - 16 ? top + h + gap   // below
     : top - gap - ch >= 16 ? top - gap - ch                    // above
     : vh - ch - 16;                                            // no room either way: the foot of the screen
-  const x = Math.min(Math.max(left + w / 2 - cw / 2, 16), vw - cw - 16);
+  const x = vw < 600 ? (vw - cw) / 2                         // phones: centered, so it doesn't shift from step to step
+    : Math.min(Math.max(left + w / 2 - cw / 2, 16), vw - cw - 16);
   Object.assign(tourCard.style, { top: y + 'px', left: x + 'px' });
 }
 function showTourStep(i) {

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Katsuyō</title>
+<meta name="description" content="What Katsuyō stores, what it sends, and how ads and cookies work on the site.">
+<style>
+  :root { color-scheme: light dark; --ink: #1d1b18; --muted: #6b655c; --paper: #fbf8f2; --line: #e4ddd0; --red: #c0392b; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #ece7de; --muted: #a59e92; --paper: #1a1816; --line: #36322c; --red: #e0675a; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul { padding-left: 1.2rem; }
+  a { color: var(--red); }
+  .updated, .back { color: var(--muted); font-size: .9rem; }
+  .back { display: inline-block; margin-bottom: 24px; }
+  code { font-size: .9em; }
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← Back to Katsuyō</a>
+<h1>Privacy</h1>
+<p class="updated">Last updated: <!-- LAUNCH: set the date -->December 2026</p>
+
+<h2>The short version</h2>
+<p>Katsuyō has no accounts and no sign-in. Your progress stays in your own browser. The site doesn't collect your name, email or anything you type into the drill.</p>
+
+<h2>What stays on your device</h2>
+<p>Your scores, review schedule and settings are saved in your browser's local storage, under the name <code>katsuyo.v1</code>. They never leave your device, and the site's owner can't see them. Clearing your browser's site data, or using a private window, removes them.</p>
+
+<h2>What the site loads</h2>
+<p>The page, its fonts and the example sentences all come from the same site. When you open the Dictionary card, the page fetches a small file of example sentences from the same site. Following the Jisho link opens jisho.org, which has its own privacy policy.</p>
+
+<h2>Hosting</h2>
+<p>The site is hosted on GitHub Pages. Like any web host, GitHub receives your IP address and basic browser details when your browser asks for a page, and may keep them in its logs for security. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+<!-- LAUNCH: if you use a custom domain behind Cloudflare, add: "Requests also pass through Cloudflare, which sees the same details. See Cloudflare's privacy policy." -->
+
+<h2>Analytics</h2>
+<p>The site doesn't use analytics right now.</p>
+<!-- LAUNCH: if you add Cloudflare Web Analytics or GoatCounter, replace the line above with:
+<p>The site counts visits with [Cloudflare Web Analytics / GoatCounter], which doesn't use cookies or track you across sites. It records which pages were viewed, the referring site, and your browser type and country, without keeping your IP address.</p>
+-->
+
+<h2>Advertising and cookies</h2>
+<p>The site doesn't show ads or set cookies right now.</p>
+<!-- LAUNCH: when AdSense is approved, replace the line above with the section below.
+<p>Katsuyō is free and shows ads to cover its costs. Ads are served by Google AdSense. Google and its partners use cookies and similar technology to show ads, measure them, and limit how often you see the same one. Depending on your choices, these ads may be based on your visits to this and other websites.</p>
+<p>You can turn off personalized ads at <a href="https://adssettings.google.com">Google's Ad Settings</a>, and read how Google uses data from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>. You can also opt out of some third-party vendors' personalized ads at <a href="https://www.aboutads.info/choices/">aboutads.info</a>.</p>
+<p>If you're in the European Economic Area, the UK or Switzerland, the site asks for your consent before personalized ads are shown. You can change your choice at any time with the "Privacy and cookie settings" link at the bottom of the page.</p>
+-->
+
+<h2>Children</h2>
+<p>Katsuyō is a general study site and isn't aimed at children under 13. It doesn't knowingly collect information from anyone.</p>
+
+<h2>Changes</h2>
+<p>If this page changes, the date at the top changes with it.</p>
+
+<h2>Contact</h2>
+<p>Questions about privacy can go to the project's <a href="https://github.com/gleslie271/Katsuyo/issues">GitHub issues page</a>.</p>
+<!-- LAUNCH: Google expects a way to reach you; an email address works too. -->
+</main>
+</body>
+</html>
