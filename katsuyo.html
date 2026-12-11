@@ -303,7 +303,7 @@ header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .ad-rail[hidden] { display: none; }
 /* Wherever the side ads show, the banner under the drill steps aside, so a wide screen gets the two side ads and
    the footer banner. Wherever they can't show (a narrower window, a zoomed-in page, a larger Text size, a phone),
-   the banner under the drill is there instead, so every layout keeps an ad in view and none covers the drill */
+   the banner under the drill is there instead, so every layout keeps an ad on the page and none covers the drill */
 @media (min-width: 1480px) and (min-height: 680px) {
   :root:not([style*="font-size"]) body:has(#adRailLeft:not([hidden])) #adMain { display: none; }
 }
