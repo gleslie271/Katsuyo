@@ -216,8 +216,12 @@ header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .actions .btn { padding: 10px 8px; }
   .cheat-btn { grid-column: 1 / -1; margin-left: 0; }
+  .actions:has(#revealBtn[hidden]) #checkBtn { grid-column: 1 / -1; } /* Next, after the answer, takes the whole row */
   .fb-word { margin-right: 0; }
 }
+/* Touch screens have no Enter key to point at, so tips name the buttons instead */
+.on-touch { display: none; }
+@media (pointer: coarse) { .on-touch { display: inline; } .on-keys { display: none; } }
 
 /* ---------- After a miss: typo note, mistake reading and hints ---------- */
 .typo { padding: 4px 22px 8px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; color: var(--muted); }
@@ -371,6 +375,7 @@ dialog.settings.prefs { width: min(42rem, calc(100% - 24px)); } /* Settings has 
 .preset-save { display: flex; gap: 6px; margin-top: 12px; }
 .preset-save input { flex: 1; min-width: 0; border: 1px solid var(--rule); border-radius: 2px; padding: 5px 10px; background: var(--sheet); color: var(--ink); font: inherit; font-size: var(--t-sm); }
 .preset-save input:focus { outline: none; border-color: var(--ai); }
+@media (pointer: coarse), (max-width: 560px) { .preset-save input { font-size: 16px; padding: 8px 10px; } } /* 16px stops iOS zooming in */
 .preset-save input::placeholder { color: var(--muted); }
 .preset-msg { margin-top: 6px; }
 /* Versions: a label column (Tense, Polarity, Speech) and its chips */
@@ -446,6 +451,16 @@ dialog.cheat { width: calc(100% - 24px); max-width: none; } /* the full screen w
 .tbl .hl { background: color-mix(in srgb, var(--ai-soft) 50%, transparent); }
 .tbl tr.now > * { background: var(--ai-soft); }
 .tbl tr.now > .hl { box-shadow: inset 0 0 0 2px var(--ai); }
+@media (max-width: 560px) {
+  .cheat-body { padding: 4px 12px 20px; }
+  .tbl th, .tbl td { padding: 6px 8px; }
+  .pat { min-width: 7em; }
+  .tbl tbody th { white-space: normal; }
+  .tbl .form-cell { flex-wrap: wrap; max-width: 6.5rem; }
+  .tbl thead th:first-child, .tbl tbody tr:not(.grp) > th:first-child { position: sticky; left: -12px; z-index: 1; box-shadow: 1px 0 0 var(--rule); }
+  .tbl thead th:first-child { z-index: 3; }
+  :where(.tbl tbody tr:not(.grp) > th:first-child) { background: var(--sheet); } /* opaque, so columns slide under it */
+}
 
 /* Godan endings: which row each form uses, a card per ending, and the て-form groups */
 .row-legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.375rem), 1fr)); gap: 8px; }
@@ -576,10 +591,10 @@ dialog.tour::backdrop { background: transparent; }
               <button type="button" class="btn primary cheat-btn" id="cheatBtn" aria-haspopup="dialog"><span class="btn-jp" lang="ja">早見表</span>Cheat sheet</button>
             </div>
           </form>
-          <div class="typo" id="typoNote" aria-live="polite" hidden><span class="jp" lang="ja">あれ？</span><strong>Looks like a typo.</strong><span>Fix it and press Enter. It won't count against you.</span></div>
+          <div class="typo" id="typoNote" aria-live="polite" hidden><span class="jp" lang="ja">あれ？</span><strong>Looks like a typo.</strong><span>Fix it and <span class="on-keys">press Enter</span><span class="on-touch">tap Check</span>. It won't count against you.</span></div>
           <div class="hints" id="hints" aria-live="polite" hidden></div>
           <div class="feedback" id="feedback" aria-live="polite" hidden></div>
-          <p class="intro-tip" id="intro">Type romaji and it turns into kana as you go, or use a Japanese keyboard. A wrong answer unlocks a hint about the word type, then one about the rule. After a third miss the answer appears on the word, and you type it to move on. <kbd>Enter</kbd> checks, <kbd>Enter</kbd> again moves on.</p>
+          <p class="intro-tip" id="intro">Type romaji and it turns into kana as you go, or use a Japanese keyboard. A wrong answer unlocks a hint about the word type, then one about the rule. After a third miss the answer appears on the word, and you type it to move on. <span class="on-keys"><kbd>Enter</kbd> checks, <kbd>Enter</kbd> again moves on.</span><span class="on-touch">Tap Check, or the keyboard's Go key, to check, and again to move on.</span></p>
         </div>
         <div class="empty" id="emptyState" hidden>
           <p>Nothing to drill. Pick the forms you want, at least one word set, and a word type that fits them.</p>
@@ -638,7 +653,7 @@ dialog.tour::backdrop { background: transparent; }
   <div class="settings-body">
     <p class="sc-overall" id="scOverall" hidden></p>
     <p class="sc-time" id="scTime" hidden></p>
-    <p class="muted-note">Every form you've practiced, weakest first. A first-try answer earns full marks, each hint costs a third, and a shown answer scores zero. Under each bar is how many you got on the first try out of all your answers; point at a color to see its count. Behind the scenes, each rule you miss or answer slowly comes back sooner, and ones you know well wait longer, up to weeks.</p>
+    <p class="muted-note">Every form you've practiced, weakest first. A first-try answer earns full marks, each hint costs a third, and a shown answer scores zero. Under each bar is how many you got on the first try out of all your answers; tap or point at a color to see its count. Behind the scenes, each rule you miss or answer slowly comes back sooner, and ones you know well wait longer, up to weeks.</p>
     <div class="sc-legend"><span><i class="s-ok"></i>First try</span><span><i class="s-h1"></i>After 1 hint</span><span><i class="s-h2"></i>After 2 hints</span><span><i class="s-x"></i>Answer shown</span></div>
     <ul class="score" id="weak"></ul>
     <p class="muted-note" id="weakEmpty">Answer a few questions and every form you practice shows up here with its score.</p>
@@ -9057,6 +9072,7 @@ function pick() {
 // ---------- The drill ----------
 const $ = s => document.querySelector(s);
 const input = $('#answer');
+const touch = matchMedia('(pointer: coarse)');                // phones and tablets: focusing a text box pops the keyboard up
 
 // Show the next question and reset everything left over from the last one
 function next() {
@@ -9145,6 +9161,7 @@ function grade(revealed) {
     if (attempts >= 3) $('#word').innerHTML = rubyDiff(w.k, w.r, A.kanji[0], A.kana[0]); // third miss: show the answer on the word
     input.value = ''; input.placeholder = ''; // the hint panel says to try again; English wouldn't fit the squares
     updateTag(); showHints(); input.focus();
+    if (touch.matches) $('#hints').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     return;
   }
   // The question is finished
@@ -9172,6 +9189,7 @@ function grade(revealed) {
   setCheckLabel(true);
   $('#revealBtn').hidden = true;
   renderStats();
+  if (touch.matches) { input.blur(); $('#feedback').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
 }
 
 // Opens the word card (openWord); it only appears once the question is finished, so the sentences can't give the answer away
@@ -9677,7 +9695,7 @@ function buildCheat() {
 function wireDialog(d, closeBtn) {
   closeBtn.addEventListener('click', () => d.close());
   d.addEventListener('click', e => { if (e.target === d) d.close(); }); // the backdrop counts as the dialog element itself
-  d.addEventListener('close', () => { if (cur) input.focus(); });
+  d.addEventListener('close', () => { if (cur && !touch.matches) input.focus(); });
 }
 
 // Cheat sheet: rebuilt on every open so it reflects the current question
@@ -9868,7 +9886,7 @@ $('#tourNext').addEventListener('click', () => tourAt < tourSteps.length - 1 ? s
 $('#tourBack').addEventListener('click', () => showTourStep(tourAt - 1));
 $('#tourSkip').addEventListener('click', endTour);
 tour.addEventListener('cancel', e => { e.preventDefault(); endTour(); }); // Escape skips the tour
-tour.addEventListener('close', () => { if (cur) input.focus(); });
+tour.addEventListener('close', () => { if (cur && !touch.matches) input.focus(); });
 // Keep the spot on its target when the page scrolls, resizes, or reflows as the fonts load
 addEventListener('scroll', () => { if (tour.open) placeTour(); }, { passive: true });
 new ResizeObserver(() => { if (tour.open) placeTour(); }).observe(document.body);
